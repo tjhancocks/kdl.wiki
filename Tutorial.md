@@ -51,4 +51,28 @@ So let's create a simple plugin!
 
 We'll make a small plugin to add an additional character type to the game. Let's start by creating a new directory for our new plugin. I've created a directory at `~/Documents/AuroranPilot`.
 
-As the name of the directory implies
+As the name of the directory implies, our plugin will introduce a new character template into the game that has us start our journey in the heart of the Auroran empire, rather than in Federation space.
+
+Let's get started...
+
+**Example 2:** ~/Documents/AuroranPilot/Character.kdl
+
+```kdl
+declare Character {
+	new (#129, "Auroran Pilot") {
+		` ...
+	};
+};
+```
+
+Before we continue lets take a look at what we have above and what it all means or represents.
+
+The `declare` keyword is used to indicate that we are going to be declaring new resources of a given type. The type is specified immediately following the `declare` keyword. In this case the type is `Character`. KDL knows from the EV Nova type definitions that the `Character` type should be assembled into `chär` resource.
+
+All of the resources being declared need to be encapsulated within the braces `{` ... `}` as seen above. The closing brace should be followed by a semi-colon.
+
+Each individual resource is then denoted via the `new` keyword, and must be given an ID and optionally a name.
+
+Resource ID's are always denoted using the `#` character, like so: `#128`, `#23548`, `#-23`, etc... Once again this is to make the usage of a resource id explicit to reader. If the number has a leading `#` then it is a resource id.
+
+The resource name does not need to be specified for a resource. If it is specified then the name is expected to be a string. Strings in KDL are denoted through the `"` double quote characters.
